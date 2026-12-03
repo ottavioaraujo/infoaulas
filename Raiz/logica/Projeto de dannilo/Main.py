@@ -40,6 +40,28 @@ def iniciar_jogo(nome=None):
 
     menu_no_jogo(jogador)
 
+def mapa():
+    # mapa do jogo
+    # p = player, d = pacote de dados, s = setor vazio, f = firewall, . = espaco vazio
+    mapa = [
+
+        ['P','D','.'],
+        ['.','S','.'],
+        ['.','.','F'],
+        ]
+    
+
+     #Um for externo controlará as linhas.
+        # Um outro for interno controlará as colunas.
+        # E um while controlará os índices da matriz.
+
+    for linha in mapa:
+        for coluna in linha:
+            print(coluna, end=' ')
+        print()
+   
+
+
 
 def explorar(jogador):
     print("explorando...")
@@ -93,6 +115,7 @@ def menu_no_jogo(jogador):
             "Continuar",
             "Inventario",
             "Explorar",
+            "mapa",
             "Sair"
         ]
 
@@ -114,6 +137,8 @@ def menu_no_jogo(jogador):
             jogador["energia"] -= 0
             explorar(jogador)
 
+        elif escolha == "mapa":
+            mapa()
 
 def inventario(jogador):
     print("\nSeus itens são:")
@@ -198,7 +223,5 @@ def menu_do_jogo():
                         
                     
                     break
-        
-
-
+    
 menu_do_jogo()
